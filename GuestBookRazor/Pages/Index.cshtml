@@ -1,0 +1,47 @@
+@page
+@model GuestBookRazor.Pages.IndexModel
+@{
+    ViewData["Title"] = "Главная страница";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="text-center mb-4">📖 Гостевая книга</h2>
+
+        <div id="addMessageForm" class="card mb-4 shadow-sm" style="display: none;">
+            <div class="card-body bg-light">
+                <h5 class="card-title">✍️ Добавить сообщение</h5>
+                <div class="mb-3">
+                    <label for="messageText" class="form-label">Ваше сообщение:</label>
+                    <textarea class="form-control" id="messageText" rows="4"></textarea>
+                    <div id="messageError" class="text-danger mt-2" style="display: none;"></div>
+                </div>
+                <button type="button" id="btnAddMessage" class="btn btn-primary">📨 Добавить сообщение</button>
+            </div>
+        </div>
+
+        <div id="guestInfo" class="alert alert-info" style="display: none;">
+            <strong>ℹ️ Информация:</strong> Вы вошли как гость. Для добавления сообщений необходимо <a href="/Account/Login">войти в систему</a> или <a href="/Account/Register">зарегистрироваться</a>.
+        </div>
+
+        <div id="notAuthInfo" class="alert alert-warning" style="display: none;">
+            <strong>⚠️ Внимание:</strong> Для добавления сообщений необходимо <a href="/Account/Login">войти в систему</a> или <a href="/Account/Register">зарегистрироваться</a>.
+        </div>
+
+        <hr class="my-4" />
+
+        <h4 class="mb-3">💬 Сообщения пользователей</h4>
+
+        <div id="messagesContainer">
+            <div class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Загрузка...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/guestbook.js"></script>
+}
